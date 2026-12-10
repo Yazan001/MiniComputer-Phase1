@@ -1,3 +1,0 @@
-<project name="MiniComputer1" default="default" basedir=".">
-    <import file="nbproject/build-impl.xml"/>
-</project>
