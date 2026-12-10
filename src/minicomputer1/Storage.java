@@ -1,7 +1,6 @@
-
 package minicomputer1;
 
-public class Storage {
+public abstract class Storage {
 
     private String deviceName;
     private int totalCapacity;
@@ -51,6 +50,9 @@ public class Storage {
         usedCapacity -= amount;
         return true;
     }
+
+    public abstract boolean readData(int amount);
+    public abstract boolean writeData(int amount);
 
     public void displaySpecifications() {
         System.out.println("Storage Name: " + deviceName);

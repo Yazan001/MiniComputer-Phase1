@@ -1,8 +1,10 @@
-
 package minicomputer1;
+
+import java.util.ArrayList;
 
 public class Computer {
 
+    private final ArrayList<Connectable> devices = new ArrayList<>();
     private String name;
     private CPU cpu;
     private RAM ram;
@@ -82,5 +84,58 @@ public class Computer {
 
         System.out.println("\n--- Storage ---");
         storage.displaySpecifications();
+    }
+
+    private void checkReplacement(Object component) {
+        if (poweredOn) {
+            throw new IllegalStateException("Shut down before replacing internal hardware.");
+        }
+        if (component == null) {
+            throw new IllegalArgumentException("Missing component.");
+        }
+    }
+
+    public void replaceCPU(CPU replacement) {
+        checkReplacement(replacement);
+        cpu = replacement;
+    }
+
+    public void replaceRAM(RAM replacement) {
+        checkReplacement(replacement);
+        ram = replacement;
+    }
+
+    public void replaceStorage(Storage replacement) {
+        checkReplacement(replacement);
+        storage = replacement;
+    }
+
+    public void connectDevice(Connectable device) {
+        if (device == null) {
+            throw new IllegalArgumentException("Missing device.");
+        }
+        for (Connectable current : devices) {
+            if (current.getName().equals(device.getName())) {
+                throw new IllegalArgumentException("Device already connected.");
+            }
+        }
+        devices.add(device);
+        device.connect();
+    }
+
+    public void displayDevices() {
+        if (devices.isEmpty()) {
+            System.out.println("No connected devices.");
+        }
+        for (int i = 0; i < devices.size(); i++) {
+            System.out.println((i + 1) + ". " + devices.get(i).getName());
+        }
+    }
+
+    public void disconnectDevice(int number) {
+        if (number < 1 || number > devices.size()) {
+            throw new IllegalArgumentException("Unknown device number.");
+        }
+        devices.remove(number - 1).disconnect();
     }
 }
