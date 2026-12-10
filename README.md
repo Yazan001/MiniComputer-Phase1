@@ -28,5 +28,25 @@ Java - NetBeans IDE
 2. With the computer off, choose 13, enter a drive name and capacity, and select SSD. Repeat the write and read to see the faster simulated times.
 3. Choose 16 twice to connect the printer and keyboard. Choose 18 to list them, then 17 to disconnect one.
 
+### Sample console output
+
+In this run, we wrote and read 2 GB on the HDD, replaced it with a 512 GB SSD while the computer was off, and repeated the same operations. We then connected a printer, listed the devices, disconnected it, and listed them again. The excerpt shows the program's responses with the menus and input prompts omitted.
+
+```text
+HDD write: 20000 simulated ms.
+Data stored successfully.
+HDD read: 16000 simulated ms.
+
+Storage replaced.
+SSD write: 5000 simulated ms.
+Data stored successfully.
+SSD read: 4000 simulated ms.
+
+Printer connected: ready to print.
+1. Printer
+Printer disconnected: printing stopped.
+No connected devices.
+```
+
 ## Project Status
 Phase 2 - Completed
