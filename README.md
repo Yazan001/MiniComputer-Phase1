@@ -48,5 +48,3 @@ Printer disconnected: printing stopped.
 No connected devices.
 ```
 
-## Project Status
-Phase 2 - Completed
